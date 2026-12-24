@@ -1,0 +1,54 @@
+[
+  {
+    "id": "baseline-35",
+    "check": "pangram",
+    "inputs": {
+      "sentence": "The quick brown fox jumps over the lazy dog."
+    },
+    "expected": {
+      "passed": true,
+      "letters": 35
+    }
+  },
+  {
+    "id": "sphinx-29",
+    "check": "pangram",
+    "inputs": {
+      "sentence": "Sphinx of black quartz, judge my vow."
+    },
+    "expected": {
+      "passed": true,
+      "letters": 29
+    }
+  },
+  {
+    "id": "missing-letter",
+    "check": "pangram",
+    "inputs": {
+      "sentence": "The quick brown fox jumps over the lazy cat."
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "non-word",
+    "check": "pangram",
+    "inputs": {
+      "sentence": "Qwxz fjord bank glyphs vext quim."
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "bad-character",
+    "check": "pangram",
+    "inputs": {
+      "sentence": "The quick brown fox jumps over the lazy dog 1."
+    },
+    "expected": {
+      "passed": false
+    }
+  }
+]

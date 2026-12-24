@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "id": "shortest-pangram-dev-test",
+  "rules_path": "rules.md",
+  "review_standard": "shortest-pangram-review-v1",
+  "objectives": [
+    {
+      "name": "letters",
+      "direction": "-",
+      "unit": "letters",
+      "semantics": "Exactly the letters field of a passing pangram checker result for the submission's declared sentence: the number of ASCII letters A-Z (either case) in it. Lower is better; 26 is the minimum possible. The sentence must also be judged a real English sentence.",
+      "score_source": {
+        "check": "pangram",
+        "field": "letters"
+      },
+      "score_minimum": {
+        "numerator": "26",
+        "denominator": "1"
+      },
+      "score_maximum": {
+        "numerator": "200",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": false,
+  "policies": {
+    "scoring": {
+      "version": "pangram-letters-v1"
+    },
+    "validity": {
+      "version": "pangram-sentence-v1"
+    }
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {
+          "version": "pangram-letters-v1"
+        },
+        "instructions": "The verifier derives the score from the pangram checker's letters field for the declared sentence. Do not recount or adjust it."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {
+          "version": "pangram-sentence-v1"
+        },
+        "instructions": "Apply rules.md: the declared sentence must pass the pangram checker and read as one grammatical English sentence. The claim must quote the same sentence."
+      }
+    ]
+  },
+  "provider": {
+    "model": "gpt-6-luna",
+    "response_format": "json_schema"
+  },
+  "limits": {
+    "max_followups": 0,
+    "total_seconds": 600,
+    "initial_seconds": 600,
+    "followup_seconds": 600,
+    "total_review_seconds": 2400,
+    "run_seconds": 60,
+    "max_file_bytes": 262144,
+    "max_submission_bytes": 1048576
+  },
+  "checkers": [
+    {
+      "id": "pangram",
+      "description": "Checks that every word of the sentence is in the bundled ENABLE word list (plus a and I), that all 26 letters appear, and counts its letters.",
+      "source": "checkers/pangram.py",
+      "files": [
+        "checkers/pangram.py",
+        "checkers/words-1.txt",
+        "checkers/words-2.txt",
+        "checkers/words-3.txt",
+        "checkers/words-4.txt"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sentence": {
+            "type": "string",
+            "minLength": 26,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "sentence"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "letters": {
+            "type": "integer",
+            "minimum": 26,
+            "maximum": 200
+          },
+          "word_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 400
+          },
+          "missing_letters": {
+            "type": "string",
+            "maxLength": 26
+          },
+          "problems": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "passed",
+          "letters",
+          "word_count",
+          "missing_letters",
+          "problems"
+        ],
+        "additionalProperties": false
+      },
+      "required_for_score": true
+    }
+  ]
+}

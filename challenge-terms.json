@@ -1,0 +1,26 @@
+{
+  "name": "Shortest Pangram (dev test)",
+  "website": "https://yukon.org/shortest-pangram-dev-test",
+  "partA": {
+    "executionLocation": true,
+    "publication": true,
+    "ipAndPromotion": true,
+    "dataInventory": true,
+    "coveredData": true,
+    "rewards": true,
+    "thirdParties": true,
+    "licensing": true
+  },
+  "requirements": "none",
+  "openSourceComponents": [
+    {
+      "name": "ENABLE word list",
+      "license": "Public domain"
+    }
+  ],
+  "verifier": "none",
+  "prizeAdministrator": "none",
+  "promoters": [],
+  "yukonPoints": false,
+  "deviations": []
+}
