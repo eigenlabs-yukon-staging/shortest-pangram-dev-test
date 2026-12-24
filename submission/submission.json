@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "title": "The quick brown fox (35 letters)",
+  "title": "Waltz, bad nymph, for quick jigs vex. (28 letters)",
   "claims": [
-    "The sentence \"The quick brown fox jumps over the lazy dog.\" is a grammatical English sentence, every word of it is in the challenge word list, and it contains all 26 letters of the alphabet."
+    "The sentence \"Waltz, bad nymph, for quick jigs vex.\" is a grammatical English sentence that makes sense, every word of it is in the challenge word list, and it contains all 26 letters of the alphabet."
   ],
   "experiments": [],
   "checks": [
     {
       "check": "pangram",
       "inputs": {
-        "sentence": "The quick brown fox jumps over the lazy dog."
+        "sentence": "Waltz, bad nymph, for quick jigs vex."
       }
     }
   ]
