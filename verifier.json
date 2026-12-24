@@ -46,7 +46,7 @@
         "selector": {
           "version": "pangram-sentence-v1"
         },
-        "instructions": "Apply rules.md: the declared sentence must pass the pangram checker and read as one grammatical English sentence. The claim must quote the same sentence."
+        "instructions": "Apply rules.md strictly. The declared sentence must pass the pangram checker and the claim must quote the same sentence. Then judge rule 3 as a careful fluent English reader: (a) complete and grammatical, with a subject and finite verb; (b) every word used in a dictionary sense and part of speech it has; (c) it MAKES SENSE: grammar alone is not enough; it must describe something coherent and plausible that an ordinary reader understands on first reading, and the proof's plain-English paraphrase must follow naturally from the words; grammatical nonsense or meaning that needs a strained reading of rare senses fails; (d) no run of more than two attributive nouns before a head noun. If any of these is doubtful, return valid: false and name the requirement that fails."
       }
     ]
   },
