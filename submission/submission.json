@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "title": "The quick brown fox (35 letters)",
+  "title": "Cwm fjord bank glyphs vext quiz. (26 letters)",
   "claims": [
-    "The sentence \"The quick brown fox jumps over the lazy dog.\" is a grammatical English sentence, every word of it is in the challenge word list, and it contains all 26 letters of the alphabet."
+    "The sentence \"Cwm fjord bank glyphs vext quiz.\" is a grammatical English sentence, every word of it is in the challenge word list, and it contains all 26 letters of the alphabet."
   ],
   "experiments": [],
   "checks": [
     {
       "check": "pangram",
       "inputs": {
-        "sentence": "The quick brown fox jumps over the lazy dog."
+        "sentence": "Cwm fjord bank glyphs vext quiz."
       }
     }
   ]
